@@ -1,0 +1,22 @@
+name: Build libshaderloader
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: |
+          git clone https://github.com/iqiyi/xHook third_party/xhook
+          for ABI in arm64-v8a armeabi-v7a; do
+            cmake -B build/$ABI -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake \
+              -DANDROID_ABI=$ABI -DANDROID_PLATFORM=android-24 -DCMAKE_BUILD_TYPE=Release .
+            cmake --build build/$ABI
+            mkdir -p out/$ABI && cp build/$ABI/libshaderloader.so out/$ABI/
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libshaderloader
+          path: out/
