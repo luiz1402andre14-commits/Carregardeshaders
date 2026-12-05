@@ -1,4 +1,4 @@
-name: Build .github/workflows/build.yml
+name: Build .github/workflows/build.yml.
 on:
   workflow_dispatch:
   push:
